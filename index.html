@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Zero One 6 - Bangladesh's Premier Technology Festival</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+        }
+        
+        .bg-grid-pattern {
+            background-image:
+                linear-gradient(to right, #eef2f6 1px, transparent 1px),
+                linear-gradient(to bottom, #eef2f6 1px, transparent 1px);
+            background-size: 2rem 2rem;
+        }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .animate-spin-slow {
+            animation: spin-slow 3s linear infinite;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Professional PDF multi-column layout */
+        @media print {
+            .pdf-two-column {
+                column-count: 2;
+                column-gap: 2rem;
+                column-rule: 1px solid #e5e7eb;
+            }
+            
+            .pdf-no-break {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            
+            .pdf-break-before {
+                break-before: column;
+                page-break-before: always;
+            }
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d9ef2",
+                        "tech-dark": "#0A2540",
+                        "tech-blue": "#0C72BA",
+                        "tech-mid-blue": "#05AFF2",
+                        "tech-cyan": "#00E8FF",
+                        "tech-green": "#6BBE45",
+                        "tech-yellow": "#F9C136",
+                        "background-light": "#f5f7f8",
+                    },
+                    fontFamily: {
+                        "display": ["Poppins", "sans-serif"],
+                        "body": ["Space Grotesk", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display">
+    <!-- Hero Section -->
+    <div class="relative flex min-h-screen w-full flex-col bg-white overflow-x-hidden">
+        <div class="absolute inset-0 z-0">
+            <img alt="Abstract background with sharp geometric shapes and circuit patterns in blue, green, and yellow" 
+                 class="h-full w-full object-cover" 
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ5rfc0R7jNQ5SQBfh_n8rT1I38pFqffcjvo5OIETe6YC1_IpCV7T0DliB-5ENv87QXepAEKIHsfu13b0NXma2xEYiq1dgUWCPAK95JEzFU4x38MXDGchXM8c4PmBdb-Zta9CuxcD61D_IFL7bDqVdGVS5htZxn_ltAwWCdY0MaOrpjDORMuexAFptsPT-U1kH1S9Rw-bH3in3Q4MY_dwSHnG3whkFhNIS0a0SqfuJGlBsYzxLJD5Do532cCul6hG0H5dGZwEm_itP"/>
+            <!-- Vector decorative elements -->
+            <svg class="absolute top-10 right-10 w-64 h-64 opacity-10" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#0C72BA" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,73.1,42.8C64.8,56.4,53.8,69,40.5,76.8C27.2,84.7,11.6,87.8,-3.4,94.2C-18.4,100.6,-32.9,110.3,-45.6,103.5C-58.3,96.7,-69.2,73.4,-76.8,51.7C-84.4,30,-88.7,10,-87.5,-9.7C-86.3,-29.4,-79.6,-48.8,-68.9,-64.2C-58.2,-79.6,-43.5,-91,-28.2,-98.4C-12.9,-105.8,2.9,-109.2,18.7,-105.3C34.5,-101.4,50.3,-90.2,44.7,-76.4Z" transform="translate(100 100)" />
+            </svg>
+            <svg class="absolute bottom-20 left-20 w-80 h-80 opacity-10" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#00E8FF" d="M39.5,-65.6C51.4,-58.1,61.5,-47.9,68.4,-35.8C75.3,-23.7,79,-9.7,78.3,4.1C77.6,17.9,72.5,31.5,64.4,43.2C56.3,54.9,45.2,64.7,32.5,70.4C19.8,76.1,5.5,77.7,-9.1,76.8C-23.7,75.9,-38.6,72.5,-51.2,64.7C-63.8,56.9,-74.1,44.7,-79.2,30.7C-84.3,16.7,-84.2,0.9,-80.5,-14.1C-76.8,-29.1,-69.5,-43.3,-58.9,-51.4C-48.3,-59.5,-34.4,-61.5,-21.6,-68.9C-8.8,-76.3,3,-89.1,15.2,-94.5C27.4,-99.9,39.9,-97.9,39.5,-65.6Z" transform="translate(100 100)" />
+            </svg>
+        </div>
+        
+        <div class="relative z-10 flex h-full grow flex-col">
+            <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+                <!-- Header -->
+                <header class="flex items-center justify-center py-6">
+                    <div class="flex items-center gap-4 text-tech-dark">
+                        <div class="h-20 w-20">
+                            <img src="assets/images/logo.png" alt="UITSCC Logo" class="h-full w-full object-contain"/>
+                        </div>
+                        <h2 class="text-xl font-bold tracking-[-0.015em] text-tech-dark">UITSCC</h2>
+                    </div>
+                </header>
+                
+                <!-- Hero Content -->
+                <main class="flex-grow">
+                    <div class="flex flex-col items-center justify-center py-16 text-center sm:py-24 lg:py-32">
+                        <div class="flex max-w-4xl flex-col items-center gap-8">
+                            <h1 class="text-4xl font-black leading-tight tracking-tighter text-tech-dark sm:text-5xl md:text-5xl">Zero One 6</h1>
+                            <p class="text-base font-medium text-tech-dark/80 sm:text-lg md:text-xl">Think Binary. Build Bangladesh.</p>
+                            
+                            <div class="mt-4 flex flex-col items-center gap-8">
+                                <!-- Statistics Cards -->
+                                <div class="flex flex-wrap justify-center gap-4 text-center text-tech-dark">
+                                    <div class="flex w-[120px] flex-col rounded-lg border border-gray-200 bg-white/50 p-4 backdrop-blur-sm">
+                                        <span class="text-3xl font-bold text-tech-blue">10</span>
+                                        <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Days</span>
+                                    </div>
+                                    <div class="flex w-[120px] flex-col rounded-lg border border-gray-200 bg-white/50 p-4 backdrop-blur-sm">
+                                        <span class="text-3xl font-bold text-tech-green">11</span>
+                                        <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Events</span>
+                                    </div>
+                                    <div class="flex w-[120px] flex-col rounded-lg border border-gray-200 bg-white/50 p-4 backdrop-blur-sm">
+                                        <span class="text-3xl font-bold text-tech-yellow">3k+</span>
+                                        <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Participants</span>
+                                    </div>
+                                    <div class="flex w-[120px] flex-col rounded-lg border border-gray-200 bg-white/50 p-4 backdrop-blur-sm">
+                                        <span class="text-3xl font-bold text-tech-mid-blue">100k+</span>
+                                        <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Reach</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- CTA Button -->
+                                <div class="mt-4 flex flex-col flex-wrap items-center justify-center gap-4 sm:flex-row">
+                                    <a href="#packages" class="flex min-w-[240px] max-w-xs cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-8 bg-tech-blue text-white text-lg font-bold leading-normal tracking-wide transition-colors hover:bg-[#0A558C]">
+                                        <span class="truncate">Partner with Zero One 6</span>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- Bottom Info -->
+                            <div class="mt-12 w-full border-t border-gray-200/80 pt-8">
+                                <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm font-medium text-gray-500">
+                                    <p class="whitespace-nowrap">10 Days</p>
+                                    <span class="hidden text-gray-300 sm:inline">|</span>
+                                    <p class="whitespace-nowrap">11 Competitions</p>
+                                    <span class="hidden text-gray-300 sm:inline">|</span>
+                                    <p class="whitespace-nowrap">3000+ Participants</p>
+                                    <span class="hidden text-gray-300 sm:inline">|</span>
+                                    <p class="whitespace-nowrap">100K+ Reach</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- About UITSCC Section -->
+    <section id="about" class="relative bg-gradient-to-br from-gray-50 to-blue-50/30 py-16 sm:py-24 overflow-hidden">
+        <!-- Geometric border decorations -->
+        <svg class="absolute top-0 left-0 w-64 h-32" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <polygon points="0,0 60,0 40,30 20,30" fill="#0C72BA" opacity="0.8"/>
+            <polygon points="70,10 100,10 90,35 80,35" fill="#05AFF2" opacity="0.6"/>
+            <polygon points="15,40 45,40 35,65 25,65" fill="#00E8FF" opacity="0.4"/>
+        </svg>
+        <svg class="absolute top-0 right-0 w-64 h-32" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <polygon points="200,0 140,0 160,30 180,30" fill="#0C72BA" opacity="0.8" transform="scale(-1,1) translate(-200,0)"/>
+            <polygon points="130,10 100,10 110,35 120,35" fill="#05AFF2" opacity="0.6" transform="scale(-1,1) translate(-200,0)"/>
+            <polygon points="185,40 155,40 165,65 175,65" fill="#00E8FF" opacity="0.4" transform="scale(-1,1) translate(-200,0)"/>
+        </svg>
+        <svg class="absolute left-0 top-1/4 w-40 h-56" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="5,20 22,20 27,32 20,44 8,44 3,32" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="8,55 23,55 27,65 21,75 11,75 7,65" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="6,85 20,85 24,94 19,103 9,103 5,94" fill="#00E8FF" opacity="0.4"/>
+        </svg>
+        <svg class="absolute right-0 top-1/3 w-40 h-56" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="75,25 58,25 53,37 60,49 72,49 77,37" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="72,60 57,60 53,70 59,80 69,80 73,70" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="74,90 60,90 56,99 61,108 71,108 75,99" fill="#00E8FF" opacity="0.4"/>
+        </svg>
+        <svg class="absolute bottom-0 left-1/4 w-72 h-20" viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <polygon points="20,50 20,25 40,25 46,35 38,45 25,45" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="70,50 70,28 88,28 93,37 86,46 73,46" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="120,50 120,30 136,30 141,38 135,46 122,46" fill="#00E8FF" opacity="0.4"/>
+        </svg>
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-tech-cyan/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-tech-blue/5 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/4 right-1/4 w-32 h-32 bg-tech-green/5 rounded-full blur-2xl"></div>
+        <!-- Vector decorative elements -->
+        <svg class="absolute top-32 right-5 w-72 h-72 opacity-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#6BBE45" d="M42.7,-73.9C55.3,-66.8,65.5,-55.2,72.8,-41.8C80.1,-28.4,84.5,-13.2,85.2,2.3C85.9,17.8,83,33.6,75.8,47.3C68.6,61,57.1,72.6,43.5,79.5C29.9,86.4,14.2,88.6,-1.3,90.8C-16.8,93,-33.6,95.2,-48.3,89.5C-63,83.8,-75.6,70.2,-83.8,54.5C-92,38.8,-95.8,21,-95.3,3.5C-94.8,-14,-89.9,-31.2,-81.1,-46.3C-72.3,-61.4,-59.6,-74.4,-45.2,-80.8C-30.8,-87.2,-14.4,-87,0.3,-87.5C15,-88,30,-89.2,42.7,-73.9Z" transform="translate(100 100)" />
+        </svg>
+        <svg class="absolute bottom-20 left-10 w-96 h-96 opacity-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#05AFF2" d="M46.3,-78.3C59.8,-70.2,70.3,-56.5,77.5,-41.3C84.7,-26.1,88.6,-9.4,87.8,7.1C87,23.6,81.5,39.9,72.8,53.8C64.1,67.7,52.2,79.2,38.3,85.5C24.4,91.8,8.5,93,-7.3,92.8C-23.1,92.6,-39,91,-53.3,84.2C-67.6,77.4,-80.3,65.4,-88.2,50.7C-96.1,36,-99.2,18.5,-97.8,1.7C-96.4,-15.1,-90.5,-31.3,-81.9,-45.8C-73.3,-60.3,-62,-73.1,-48.3,-80.9C-34.6,-88.7,-18.9,-91.5,-2.8,-87.2C13.3,-82.9,32.8,-86.4,46.3,-78.3Z" transform="translate(100 100)" />
+        </svg>
+        <!-- Binary code pattern -->
+        <svg class="absolute top-1/2 left-1/3 w-48 h-48 opacity-5" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <text x="5" y="20" font-family="monospace" font-size="12" fill="#0C72BA">1010</text>
+            <text x="5" y="35" font-family="monospace" font-size="12" fill="#0C72BA">0110</text>
+            <text x="5" y="50" font-family="monospace" font-size="12" fill="#0C72BA">1100</text>
+            <text x="5" y="65" font-family="monospace" font-size="12" fill="#0C72BA">0011</text>
+            <text x="50" y="20" font-family="monospace" font-size="12" fill="#00E8FF">1001</text>
+            <text x="50" y="35" font-family="monospace" font-size="12" fill="#00E8FF">0101</text>
+            <text x="50" y="50" font-family="monospace" font-size="12" fill="#00E8FF">1110</text>
+            <text x="50" y="65" font-family="monospace" font-size="12" fill="#00E8FF">0010</text>
+        </svg>
+        
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 text-center">
+                <h1 class="text-4xl font-black text-tech-dark sm:text-5xl md:text-6xl">About UITSCC</h1>
+                <p class="mt-4 text-lg text-gray-600">Pioneering the future of technology in Bangladesh.</p>
+            </div>
+            
+            <div class="mb-16 grid grid-cols-1 gap-8 md:grid-cols-2 pdf-no-break">
+                <!-- Mission Card -->
+                <div class="relative overflow-hidden border border-gray-200 bg-gray-50 p-8 pdf-no-break">
+                    <div class="absolute -top-16 -left-16 h-48 w-48 text-tech-mid-blue/20">
+                        <svg fill="currentColor" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M46,-59.9C59.9,-50.2,71.7,-36.8,75.9,-21.3C80.1,-5.8,76.6,11.7,68.9,26.4C61.2,41.1,49.3,53,35.1,61.9C20.9,70.8,4.4,76.8,-12.3,75.9C-29.1,75,-46.1,67.2,-58.5,54.6C-70.9,42,-78.7,24.6,-79.8,6.8C-80.9,-11,-75.4,-29.2,-64.9,-42.9C-54.4,-56.7,-38.9,-65.9,-23.5,-71.3C-8.1,-76.6,7.2,-78,21.5,-73.9C35.8,-69.8,46,-60,46,-59.9Z" transform="translate(100 100)"></path>
+                        </svg>
+                    </div>
+                    <div class="relative z-10">
+                        <span class="material-symbols-outlined text-4xl text-tech-blue">rocket_launch</span>
+                        <h2 class="mt-4 text-2xl font-bold text-tech-dark">Our Mission</h2>
+                        <p class="mt-2 text-gray-600 pdf-two-column">To empower students with practical technological skills, foster innovation, and create a thriving community of tech enthusiasts ready to tackle real-world challenges.</p>
+                    </div>
+                </div>
+                
+                <!-- Vision Card -->
+                <div class="relative overflow-hidden border border-gray-200 bg-gray-50 p-8 pdf-no-break">
+                    <div class="absolute -bottom-16 -right-16 h-48 w-48 text-tech-green/20">
+                        <svg fill="currentColor" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M57.6,-59.8C71.3,-45,76.7,-22.5,76.9,0.3C77,23.1,72,46.2,58.3,58.9C44.6,71.5,22.3,73.8,-1.7,75.2C-25.7,76.7,-51.5,77.3,-65.7,64.9C-80,52.5,-82.9,26.3,-79.4,3.8C-76,-18.6,-66.4,-37.2,-52.3,-50.5C-38.2,-63.8,-19.1,-71.8,1.4,-73.2C21.9,-74.6,43.8,-69.5,57.6,-59.8Z" transform="translate(100 100)"></path>
+                        </svg>
+                    </div>
+                    <div class="relative z-10">
+                        <span class="material-symbols-outlined text-4xl text-tech-green">visibility</span>
+                        <h2 class="mt-4 text-2xl font-bold text-tech-dark">Our Vision</h2>
+                        <p class="mt-2 text-gray-600 pdf-two-column">To be the catalyst for Bangladesh's digital transformation by producing industry-ready tech professionals who will lead the nation's technological advancement.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Key Achievements -->
+            <div class="mt-16">
+                <h2 class="text-center text-3xl font-bold text-tech-dark mb-12">Key Achievements</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-gradient-to-br from-tech-blue to-tech-mid-blue p-6 rounded-lg text-white">
+                        <div class="text-4xl font-black mb-2">5</div>
+                        <p class="text-sm">Successful editions of Zero One festival</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-tech-green to-green-500 p-6 rounded-lg text-white">
+                        <div class="text-4xl font-black mb-2">1000+</div>
+                        <p class="text-sm">Students trained in competitive programming</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-tech-yellow to-yellow-500 p-6 rounded-lg text-white">
+                        <div class="text-4xl font-black mb-2">50k+</div>
+                        <p class="text-sm">Social media followers</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-tech-cyan to-blue-400 p-6 rounded-lg text-white">
+                        <div class="text-4xl font-black mb-2">20+</div>
+                        <p class="text-sm">Partner universities</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Previous Achievements Section -->
+    <section class="relative bg-gradient-to-br from-white via-gray-50 to-blue-50/20 py-16 sm:py-24 overflow-hidden">
+        <!-- Geometric border decorations -->
+        <svg class="absolute bottom-0 left-0 w-full h-24" viewBox="0 0 1200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <polygon points="0,100 0,60 30,60 40,80 20,100" fill="#0C72BA" opacity="0.7"/>
+            <polygon points="50,100 50,70 75,70 82,85 60,100" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="100,100 100,65 125,65 133,82 108,100" fill="#00E8FF" opacity="0.6"/>
+            <polygon points="200,100 200,68 222,68 230,84 210,100" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="270,100 270,72 292,72 298,86 280,100" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="1200,100 1200,60 1170,60 1160,80 1180,100" fill="#0C72BA" opacity="0.7"/>
+            <polygon points="1150,100 1150,70 1125,70 1118,85 1140,100" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="1100,100 1100,65 1075,65 1067,82 1092,100" fill="#00E8FF" opacity="0.6"/>
+            <polygon points="1000,100 1000,68 978,68 970,84 990,100" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="930,100 930,72 908,72 902,86 920,100" fill="#05AFF2" opacity="0.5"/>
+        </svg>
+        <svg class="absolute top-0 right-0 w-56 h-48" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="100,0 85,0 80,10 87,20 97,20" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="70,5 58,5 54,13 59,21 69,21" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="95,30 82,30 78,39 84,48 94,48" fill="#00E8FF" opacity="0.4"/>
+        </svg>
+        <svg class="absolute left-0 top-1/3 w-48 h-64" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="0,25 15,25 20,36 14,47 2,47" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="3,60 16,60 20,69 15,78 5,78" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="1,90 13,90 17,98 12,106 3,106" fill="#00E8FF" opacity="0.4"/>
+        </svg>
+        <!-- Decorative background grid pattern -->
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cpath d=\"M0 0h60v60H0z\" fill=\"none\"/%3E%3Cpath d=\"M0 30h60M30 0v60\" stroke=\"%230C72BA\" stroke-width=\"1\"/%3E%3C/svg%3E');"></div>
+        <!-- Hexagonal tech pattern -->
+        <svg class="absolute top-5 left-1/4 w-72 h-72 opacity-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="hexagon" x="0" y="0" width="50" height="43.4" patternUnits="userSpaceOnUse">
+                    <polygon points="25,0 50,14.43 50,28.87 25,43.3 0,28.87 0,14.43" fill="none" stroke="#00E8FF" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="200" height="200" fill="url(#hexagon)"/>
+        </svg>
+        <!-- Microchip circuit pattern -->
+        <svg class="absolute bottom-32 right-20 w-64 h-64 opacity-5" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="60" height="60" fill="none" stroke="#6BBE45" stroke-width="2"/>
+            <circle cx="50" cy="50" r="15" fill="none" stroke="#6BBE45" stroke-width="1.5"/>
+            <line x1="20" y1="30" x2="0" y2="30" stroke="#6BBE45" stroke-width="2"/>
+            <line x1="20" y1="50" x2="0" y2="50" stroke="#6BBE45" stroke-width="2"/>
+            <line x1="20" y1="70" x2="0" y2="70" stroke="#6BBE45" stroke-width="2"/>
+            <line x1="80" y1="30" x2="100" y2="30" stroke="#6BBE45" stroke-width="2"/>
+            <line x1="80" y1="50" x2="100" y2="50" stroke="#6BBE45" stroke-width="2"/>
+            <line x1="80" y1="70" x2="100" y2="70" stroke="#6BBE45" stroke-width="2"/>
+            <line x1="30" y1="20" x2="30" y2="0" stroke="#6BBE45" stroke-width="2"/>
+            <line x1="50" y1="20" x2="50" y2="0" stroke="#6BBE45" stroke-width="2"/>
+            <line x1="70" y1="20" x2="70" y2="0" stroke="#6BBE45" stroke-width="2"/>
+        </svg>
+        
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 text-center">
+                <h1 class="text-4xl font-black text-tech-dark sm:text-5xl md:text-6xl">Our Previous Achievements</h1>
+                <p class="mt-4 text-lg text-gray-600">These successful events demonstrate our organizational excellence and ability to deliver value to participants and sponsors.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Skillathon 2025 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow pdf-no-break">
+                    <div class="h-56 overflow-hidden bg-gray-100">
+                        <img src="assets/images/skillathon2025.jpg" alt="Skillathon 2025" class="w-full h-full object-contain transition-transform duration-300"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-tech-dark mb-2">Skillathon 2025</h3>
+                        <p class="text-sm text-gray-500 mb-3">End of 2024</p>
+                        <p class="text-gray-600 mb-4">A comprehensive tech event featuring workshops, seminars, and networking sessions. This event was a massive success, attracting 500+ participants and establishing UITSCC as a leader in tech education.</p>
+                        <div class="flex items-center gap-2 text-tech-blue font-semibold">
+                            <span class="material-symbols-outlined">groups</span>
+                            <span>500+ Participants | 95% Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CyberSiege CTF -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow pdf-no-break">
+                    <div class="h-56 overflow-hidden bg-gray-100">
+                        <img src="assets/images/cybersiege.jpg" alt="CyberSiege CTF Competition" class="w-full h-full object-contain transition-transform duration-300"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-tech-dark mb-2">CyberSiege CTF</h3>
+                        <p class="text-sm text-gray-500 mb-3">2024</p>
+                        <p class="text-gray-600 mb-4">Our flagship cybersecurity competition where teams competed to solve security challenges, crack codes, and demonstrate ethical hacking prowess. Identified top talent recruited by leading tech firms.</p>
+                        <div class="flex items-center gap-2 text-tech-blue font-semibold">
+                            <span class="material-symbols-outlined">security</span>
+                            <span>300+ Cybersecurity Enthusiasts</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Intra University Programming Contest -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow pdf-no-break">
+                    <div class="h-56 overflow-hidden bg-gray-100">
+                        <img src="assets/images/intra university programming contest.jpg" alt="Intra University Programming Contest" class="w-full h-full object-contain transition-transform duration-300"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-tech-dark mb-2">Intra-University Programming Contest</h3>
+                        <p class="text-sm text-gray-500 mb-3">2024-2025</p>
+                        <p class="text-gray-600 mb-4">Regular competitive programming contests that have become a staple of UITS tech culture, preparing students for national and international competitions. Students placed in national competitions.</p>
+                        <div class="flex items-center gap-2 text-tech-blue font-semibold">
+                            <span class="material-symbols-outlined">code</span>
+                            <span>200+ Participants per Contest</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tech Olympiad -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow pdf-no-break">
+                    <div class="h-56 overflow-hidden bg-gray-100">
+                        <img src="assets/images/techolympiad.jpg" alt="Tech Olympiad" class="w-full h-full object-contain transition-transform duration-300"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-tech-dark mb-2">Tech Olympiad</h3>
+                        <p class="text-sm text-gray-500 mb-3">2024</p>
+                        <p class="text-gray-600 mb-4">A knowledge-based quiz competition testing participants on computer science, mathematics, and emerging technologies. Broad technical knowledge assessment across multiple domains.</p>
+                        <div class="flex items-center gap-2 text-tech-blue font-semibold">
+                            <span class="material-symbols-outlined">quiz</span>
+                            <span>400+ Participants</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Inter College Football Tournament -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow pdf-no-break">
+                    <div class="h-56 overflow-hidden bg-gray-100">
+                        <img src="assets/images/Inter college football tournament.jpg" alt="Inter College Football Tournament" class="w-full h-full object-contain transition-transform duration-300"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-tech-dark mb-2">Inter-College Football Tournament</h3>
+                        <p class="text-sm text-gray-500 mb-3">2024</p>
+                        <p class="text-gray-600 mb-4">Traditional football competition bringing together teams from multiple universities, fostering team spirit, healthy competition, and inter-institutional relationships.</p>
+                        <div class="flex items-center gap-2 text-tech-blue font-semibold">
+                            <span class="material-symbols-outlined">sports_soccer</span>
+                            <span>16+ Teams from Multiple Colleges</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Intra Department Football Tournament -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow pdf-no-break">
+                    <div class="h-56 overflow-hidden bg-gray-100">
+                        <img src="assets/images/intra department football tournament.jpg" alt="Intra Department Football Tournament" class="w-full h-full object-contain transition-transform duration-300"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-tech-dark mb-2">Intra-Department Football</h3>
+                        <p class="text-sm text-gray-500 mb-3">2024</p>
+                        <p class="text-gray-600 mb-4">Department-level football tournament promoting physical fitness, teamwork, and community building within the UITS campus, creating lasting bonds among students.</p>
+                        <div class="flex items-center gap-2 text-tech-blue font-semibold">
+                            <span class="material-symbols-outlined">sports_soccer</span>
+                            <span>Department Teams | Campus-Wide Engagement</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- E-Football Tournament -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow pdf-no-break">
+                    <div class="h-56 overflow-hidden bg-gray-100">
+                        <img src="assets/images/e-football.jpg" alt="E-Football Tournament" class="w-full h-full object-contain transition-transform duration-300"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-tech-dark mb-2">E-Football Championship</h3>
+                        <p class="text-sm text-gray-500 mb-3">2024</p>
+                        <p class="text-gray-600 mb-4">Digital football tournament combining love for sports with gaming, attracting FIFA enthusiasts and creating an electrifying competitive atmosphere with live audience engagement.</p>
+                        <div class="flex items-center gap-2 text-tech-blue font-semibold">
+                            <span class="material-symbols-outlined">sports_esports</span>
+                            <span>64+ Players | High Viewership</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CTF Competition -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow pdf-no-break">
+                    <div class="h-56 overflow-hidden bg-gray-100">
+                        <img src="assets/images/ctf.jpg" alt="CTF Competition" class="w-full h-full object-contain transition-transform duration-300"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-tech-dark mb-2">CTF Challenge</h3>
+                        <p class="text-sm text-gray-500 mb-3">2024</p>
+                        <p class="text-gray-600 mb-4">Capture The Flag competition showcasing cybersecurity skills with various challenge categories including web exploitation, cryptography, forensics, and reverse engineering.</p>
+                        <div class="flex items-center gap-2 text-tech-blue font-semibold">
+                            <span class="material-symbols-outlined">flag</span>
+                            <span>Cybersecurity Excellence | Multiple Categories</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- BASIS Space App Challenge -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow pdf-no-break">
+                    <div class="h-56 overflow-hidden bg-gray-100">
+                        <img src="assets/images/basis space app challenge(achievement).jpg" alt="BASIS Space App Challenge" class="w-full h-full object-contain transition-transform duration-300"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-tech-dark mb-2">BASIS Space App Challenge</h3>
+                        <p class="text-sm text-gray-500 mb-3">2024</p>
+                        <p class="text-gray-600 mb-4">International space-themed hackathon organized in partnership with BASIS, challenging students to create innovative solutions for space exploration challenges.</p>
+                        <div class="flex items-center gap-2 text-tech-blue font-semibold">
+                            <span class="material-symbols-outlined">rocket_launch</span>
+                            <span>Space Technology Innovation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- National STEAM Olympiad -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow pdf-no-break">
+                    <div class="h-56 overflow-hidden bg-gray-100">
+                        <img src="assets/images/national steam olympiad(achievement).jpg" alt="National STEAM Olympiad" class="w-full h-full object-contain transition-transform duration-300"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-tech-dark mb-2">National STEAM Olympiad</h3>
+                        <p class="text-sm text-gray-500 mb-3">2024</p>
+                        <p class="text-gray-600 mb-4">Nation-wide Science, Technology, Engineering, Arts, and Mathematics competition bringing together top talents from across Bangladesh in multidisciplinary challenges.</p>
+                        <div class="flex items-center gap-2 text-tech-blue font-semibold">
+                            <span class="material-symbols-outlined">emoji_events</span>
+                            <span>National Level Excellence</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- University Activation Program -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow">
+                    <div class="h-64 overflow-hidden">
+                        <img src="assets/images/University acitvation program(achievement).jpg" alt="University Activation Program" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-tech-dark mb-2">University Activation Program</h3>
+                        <p class="text-sm text-gray-500 mb-3">2024</p>
+                        <p class="text-gray-600 mb-4">Campus-wide engagement initiative bringing together students, faculty, and industry partners to foster innovation culture and practical skill development through workshops and seminars.</p>
+                        <div class="flex items-center gap-2 text-tech-blue font-semibold">
+                            <span class="material-symbols-outlined">groups</span>
+                            <span>Campus-Wide Engagement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Strategic Partnerships -->
+            <div class="mt-20 relative">
+                <!-- Geometric border accents -->
+                <svg class="absolute -top-8 left-10 w-32 h-16" viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="10,5 30,5 35,15 28,25 17,25 12,15" fill="#0C72BA" opacity="0.6"/>
+                    <polygon points="45,8 60,8 64,16 58,24 48,24 44,16" fill="#05AFF2" opacity="0.5"/>
+                </svg>
+                <svg class="absolute -top-8 right-10 w-32 h-16" viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="90,5 70,5 65,15 72,25 83,25 88,15" fill="#0C72BA" opacity="0.6"/>
+                    <polygon points="55,8 40,8 36,16 42,24 52,24 56,16" fill="#05AFF2" opacity="0.5"/>
+                </svg>
+                <svg class="absolute top-1/2 left-0 w-36 h-44" viewBox="0 0 70 90" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="0,25 15,25 19,35 14,45 2,45" fill="#0C72BA" opacity="0.5"/>
+                    <polygon points="5,58 18,58 22,66 17,74 7,74" fill="#05AFF2" opacity="0.4"/>
+                </svg>
+                <svg class="absolute top-1/2 right-0 w-36 h-44" viewBox="0 0 70 90" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="70,25 55,25 51,35 56,45 68,45" fill="#0C72BA" opacity="0.5"/>
+                    <polygon points="65,58 52,58 48,66 53,74 63,74" fill="#05AFF2" opacity="0.4"/>
+                </svg>
+                <svg class="absolute bottom-0 left-1/4 w-80 h-24" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                    <polygon points="30,60 30,35 48,35 53,45 46,55 33,55" fill="#0C72BA" opacity="0.5"/>
+                    <polygon points="85,60 85,38 100,38 104,46 98,54 87,54" fill="#05AFF2" opacity="0.4"/>
+                    <polygon points="135,60 135,40 148,40 152,47 147,54 137,54" fill="#00E8FF" opacity="0.5"/>
+                    <polygon points="180,60 180,37 193,37 197,45 192,53 182,53" fill="#0C72BA" opacity="0.4"/>
+                </svg>
+                <!-- Digital wave pattern -->
+                <svg class="absolute -top-10 left-0 w-80 h-80 opacity-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 0,100 Q 25,80 50,100 T 100,100 T 150,100 T 200,100" fill="none" stroke="#05AFF2" stroke-width="2"/>
+                    <path d="M 0,110 Q 25,90 50,110 T 100,110 T 150,110 T 200,110" fill="none" stroke="#05AFF2" stroke-width="2"/>
+                    <path d="M 0,120 Q 25,100 50,120 T 100,120 T 150,120 T 200,120" fill="none" stroke="#05AFF2" stroke-width="2"/>
+                    <circle cx="50" cy="100" r="3" fill="#00E8FF"/>
+                    <circle cx="100" cy="100" r="3" fill="#00E8FF"/>
+                    <circle cx="150" cy="100" r="3" fill="#00E8FF"/>
+                </svg>
+                <h2 class="text-center text-3xl font-bold text-tech-dark mb-12">Strategic Partnerships</h2>
+                <p class="text-center text-lg text-gray-600 mb-8">UITSCC actively collaborates with leading organizations and universities</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 pdf-no-break">
+                        <div class="h-64 overflow-hidden bg-gray-100">
+                            <img src="assets/images/club partnership.jpg" alt="UITS Tech Club Alliance" class="w-full h-full object-contain transition-transform duration-500"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-tech-dark via-tech-dark/60 to-transparent opacity-90"></div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Robolution 2025</h3>
+                            <p class="text-sm text-gray-200">Revolutionary robotics competition showcasing cutting-edge automation and AI-driven innovations</p>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 pdf-no-break">
+                        <div class="h-64 overflow-hidden bg-gray-100">
+                            <img src="assets/images/club partnership2.jpg" alt="Inter-University Network" class="w-full h-full object-contain transition-transform duration-500"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-tech-dark via-tech-dark/60 to-transparent opacity-90"></div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Innoverse Bangladesh</h3>
+                            <p class="text-sm text-gray-200">National innovation festival bringing together tech entrepreneurs and startup ecosystems</p>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 pdf-no-break">
+                        <div class="h-64 overflow-hidden bg-gray-100">
+                            <img src="assets/images/club partnership3.jpg" alt="Industry Mentor Program" class="w-full h-full object-contain transition-transform duration-500"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-tech-dark via-tech-dark/60 to-transparent opacity-90"></div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Innovatex Hackathon 2025</h3>
+                            <p class="text-sm text-gray-200">48-hour coding marathon challenging participants to build innovative tech solutions</p>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 pdf-no-break">
+                        <div class="h-64 overflow-hidden bg-gray-100">
+                            <img src="assets/images/club partnership4.jpg.jpg" alt="Student Innovation Hub" class="w-full h-full object-contain transition-transform duration-500"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-tech-dark via-tech-dark/60 to-transparent opacity-90"></div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Cyber Siege</h3>
+                            <p class="text-sm text-gray-200">Elite cybersecurity competition featuring ethical hacking and network defense challenges</p>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 pdf-no-break">
+                        <div class="h-64 overflow-hidden bg-gray-100">
+                            <img src="assets/images/club partnership5.jpg" alt="Academic Excellence Partnership" class="w-full h-full object-contain transition-transform duration-500"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-tech-dark via-tech-dark/60 to-transparent opacity-90"></div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Tech Expo</h3>
+                            <p class="text-sm text-gray-200">Comprehensive technology exhibition displaying latest innovations and student projects</p>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 pdf-no-break">
+                        <div class="h-64 overflow-hidden bg-gray-100">
+                            <img src="assets/images/club partnership6.jpg" alt="Tech Innovation Ecosystem" class="w-full h-full object-contain transition-transform duration-500"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-tech-dark via-tech-dark/60 to-transparent opacity-90"></div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Phoenix Summit</h3>
+                            <p class="text-sm text-gray-200">Premier leadership and innovation conference connecting industry leaders with emerging talent</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Partner Section -->
+    <section id="why-partner" class="relative bg-gray-50 py-16 sm:py-24 overflow-hidden">
+        <!-- Geometric border decorations -->
+        <svg class="absolute top-0 left-0 w-48 h-48" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="0,0 25,0 30,10 20,20 10,20 5,10" fill="#0C72BA" opacity="0.7"/>
+            <polygon points="10,30 30,30 35,40 27,48 18,48 13,40" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="5,55 20,55 24,63 18,70 12,70 8,63" fill="#00E8FF" opacity="0.6"/>
+        </svg>
+        <svg class="absolute bottom-0 right-0 w-48 h-48" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="100,100 75,100 70,90 80,80 90,80 95,90" fill="#0C72BA" opacity="0.7"/>
+            <polygon points="90,70 70,70 65,60 73,52 82,52 87,60" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="95,45 80,45 76,37 82,30 88,30 92,37" fill="#00E8FF" opacity="0.6"/>
+        </svg>
+        <svg class="absolute top-1/2 left-0 w-44 h-52" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="0,30 18,30 23,41 16,52 4,52" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="5,65 20,65 24,74 18,83 8,83" fill="#05AFF2" opacity="0.5"/>
+        </svg>
+        <svg class="absolute top-1/2 right-0 w-44 h-52" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="80,30 62,30 57,41 64,52 76,52" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="75,65 60,65 56,74 62,83 72,83" fill="#05AFF2" opacity="0.5"/>
+        </svg>
+        <svg class="absolute bottom-0 left-1/3 w-64 h-24" viewBox="0 0 150 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <polygon points="30,60 30,35 48,35 53,45 46,55 33,55" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="80,60 80,38 95,38 99,47 93,56 82,56" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="120,60 120,40 133,40 137,48 132,56 122,56" fill="#00E8FF" opacity="0.4"/>
+        </svg>
+        <!-- Tech circuit pattern vectors -->
+        <svg class="absolute top-10 left-5 w-80 h-80 opacity-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="circuit1" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <circle cx="5" cy="5" r="2" fill="#0C72BA"/>
+                    <line x1="5" y1="5" x2="35" y2="5" stroke="#0C72BA" stroke-width="1"/>
+                    <line x1="35" y1="5" x2="35" y2="35" stroke="#0C72BA" stroke-width="1"/>
+                    <circle cx="35" cy="35" r="2" fill="#0C72BA"/>
+                </pattern>
+            </defs>
+            <rect width="200" height="200" fill="url(#circuit1)"/>
+        </svg>
+        <svg class="absolute bottom-20 right-10 w-64 h-64 opacity-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#F9C136" d="M38.5,-66.5C49.8,-58.3,59.2,-47.8,66.3,-35.5C73.4,-23.2,78.2,-9.1,78.6,5.2C79,19.5,75,33.9,67.8,46.3C60.6,58.7,50.2,69.1,37.8,75.3C25.4,81.5,11,83.5,-3.5,89.2C-18,94.9,-32.6,104.3,-45.3,99.5C-58,94.7,-68.8,75.7,-76.3,57.3C-83.8,38.9,-88,21.1,-87.8,3.5C-87.6,-14.1,-83,-31.5,-75.3,-46.8C-67.6,-62.1,-56.8,-75.3,-43.8,-82.8C-30.8,-90.3,-15.4,-92.1,-1.2,-90.2C13,-88.3,27.2,-74.7,38.5,-66.5Z" transform="translate(100 100)" />
+        </svg>
+        <!-- Network connectivity pattern -->
+        <svg class="absolute top-1/3 right-1/4 w-56 h-56 opacity-5" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="3" fill="#0C72BA"/>
+            <circle cx="80" cy="20" r="3" fill="#0C72BA"/>
+            <circle cx="50" cy="50" r="4" fill="#00E8FF"/>
+            <circle cx="20" cy="80" r="3" fill="#0C72BA"/>
+            <circle cx="80" cy="80" r="3" fill="#0C72BA"/>
+            <line x1="20" y1="20" x2="50" y2="50" stroke="#0C72BA" stroke-width="1"/>
+            <line x1="80" y1="20" x2="50" y2="50" stroke="#0C72BA" stroke-width="1"/>
+            <line x1="20" y1="80" x2="50" y2="50" stroke="#0C72BA" stroke-width="1"/>
+            <line x1="80" y1="80" x2="50" y2="50" stroke="#0C72BA" stroke-width="1"/>
+            <line x1="20" y1="20" x2="80" y2="20" stroke="#0C72BA" stroke-width="0.5" stroke-dasharray="2,2"/>
+            <line x1="20" y1="80" x2="80" y2="80" stroke="#0C72BA" stroke-width="0.5" stroke-dasharray="2,2"/>
+        </svg>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl font-extrabold tracking-tighter text-tech-dark sm:text-5xl lg:text-6xl">Why Partner With Us?</h1>
+                <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600">Unlock unparalleled brand exposure and connect with the brightest minds in tech. We leverage key psychological principles to create impactful partnerships.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Social Proof -->
+                <div class="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg">
+                    <div class="bg-grid-pattern flex h-48 items-center justify-center border-b border-gray-200 p-6">
+                        <div class="relative flex h-36 w-36 items-center justify-center">
+                            <div class="absolute inset-0 rounded-full border-4 border-tech-mid-blue border-dashed"></div>
+                            <div class="absolute inset-2 animate-spin-slow rounded-full border-2 border-tech-green"></div>
+                            <span class="relative text-5xl font-black text-tech-dark">82%</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col p-6">
+                        <h3 class="flex items-center gap-3 text-2xl font-bold text-tech-dark">
+                            <svg class="h-8 w-8 text-tech-blue" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span>Social Proof</span>
+                        </h3>
+                        <p class="mt-3 text-base text-gray-600">Our audience consists of aspiring tech professionals who remember and reward brands that supported their journey. When you sponsor Zero One 6, you're not just reaching students—you're building <span class="font-semibold text-tech-dark">lifelong brand loyalty with Bangladesh's future CTOs, tech entrepreneurs, and decision-makers</span>. Post-event surveys from Zero One 5 showed <span class="font-semibold text-tech-dark">82% of participants have a more favorable view of sponsor brands</span>, demonstrating tangible brand affinity that translates to long-term customer relationships.</p>
+                    </div>
+                </div>
+                
+                <!-- Loss Aversion -->
+                <div class="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg">
+                    <div class="bg-grid-pattern flex h-48 items-center justify-center border-b border-gray-200 p-6">
+                        <div class="relative h-32 w-full max-w-xs">
+                            <div class="absolute bottom-0 left-8 h-20 w-16 rounded-t-md bg-tech-yellow"></div>
+                            <div class="absolute bottom-0 left-1/2 h-32 w-16 -translate-x-1/2 transform rounded-t-md bg-tech-blue"></div>
+                            <div class="absolute bottom-0 right-8 h-16 w-16 rounded-t-md bg-gray-300"></div>
+                            <div class="absolute inset-x-0 -bottom-2 h-2 bg-tech-dark"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col p-6">
+                        <h3 class="flex items-center gap-3 text-2xl font-bold text-tech-dark">
+                            <svg class="h-8 w-8 text-tech-blue" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="12" x2="12" y1="20" y2="10"></line>
+                                <line x1="18" x2="18" y1="20" y2="4"></line>
+                                <line x1="6" x2="6" y1="20" y2="16"></line>
+                            </svg>
+                            <span>Loss Aversion</span>
+                        </h3>
+                        <p class="mt-3 text-base text-gray-600">Your competitors are already positioning themselves in front of tech-savvy students. <span class="font-semibold text-tech-dark">Every day you wait is another opportunity for rival brands</span> to establish themselves as the 'go-to' choice for this demographic. In Zero One 5, sponsors reported <span class="font-semibold text-tech-dark">3x higher brand recall among participants</span> compared to traditional advertising channels. The question isn't whether to engage—it's whether you can afford NOT to. Don't miss the opportunity to capture mindshare among <span class="font-semibold text-tech-dark">3,000+ future tech professionals and 100,000+ online audience</span>.</p>
+                    </div>
+                </div>
+                
+                <!-- Scarcity -->
+                <div class="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg">
+                    <div class="bg-grid-pattern flex h-48 items-center justify-center border-b border-gray-200 p-6">
+                        <div class="relative h-28 w-28">
+                            <svg class="absolute inset-0 h-full w-full text-gray-300" fill="currentColor" viewBox="0 0 100 100">
+                                <path d="M50 0L95.1 24.4L100 75.6L50 100L0 75.6L4.9 24.4L50 0Z"></path>
+                            </svg>
+                            <svg class="absolute inset-0 h-full w-full text-tech-cyan" fill="currentColor" style="clip-path: polygon(0 0, 100% 0, 100% 40%, 0 70%)" viewBox="0 0 100 100">
+                                <path d="M50 0L95.1 24.4L100 75.6L50 100L0 75.6L4.9 24.4L50 0Z"></path>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center text-center">
+                                <span class="text-xs font-bold uppercase tracking-wider text-tech-dark">Limited<br/>Slots</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col p-6">
+                        <h3 class="flex items-center gap-3 text-2xl font-bold text-tech-dark">
+                            <svg class="h-8 w-8 text-tech-blue" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 8v4l3 3"></path>
+                                <circle cx="12" cy="12" r="10"></circle>
+                            </svg>
+                            <span>Scarcity</span>
+                        </h3>
+                        <p class="mt-3 text-base text-gray-600">We maintain <span class="font-semibold text-tech-dark">strict exclusivity to ensure maximum value</span> for our partners. With only <span class="font-semibold text-tech-dark">1 Platinum (৳5L) and 1 Gold (৳3L)</span> sponsorship available, premium positioning operates on a <span class="font-semibold text-tech-dark">first-come, first-served basis</span>. Category exclusivity means your brand won't compete with direct competitors for attention. Once these slots are filled, the opportunity is gone until 2027. High-visibility placements like <span class="font-semibold text-tech-dark">stage backdrops, event title rights, and prime exhibition locations</span> are reserved exclusively for top-tier sponsors.</p>
+                    </div>
+                </div>
+                
+                <!-- Reciprocity -->
+                <div class="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg">
+                    <div class="bg-grid-pattern flex h-48 items-center justify-center border-b border-gray-200 p-6">
+                        <div class="relative h-28 w-40">
+                            <div class="absolute left-0 top-1/2 h-20 w-20 -translate-y-1/2 rounded-lg border-2 border-tech-mid-blue bg-white shadow-md"></div>
+                            <svg class="absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 transform text-gray-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <polyline points="13 17 18 12 13 7"></polyline>
+                                <polyline points="6 17 11 12 6 7"></polyline>
+                            </svg>
+                            <div class="absolute right-0 top-1/2 h-20 w-20 -translate-y-1/2 rounded-full border-2 border-tech-green bg-white shadow-md"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col p-6">
+                        <h3 class="flex items-center gap-3 text-2xl font-bold text-tech-dark">
+                            <svg class="h-8 w-8 text-tech-blue" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                <path d="M21 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Reciprocity</span>
+                        </h3>
+                        <p class="mt-3 text-base text-gray-600">This isn't passive logo placement—we create value for you first. Our dedicated <span class="font-semibold text-tech-dark">50-member marketing team creates customized content</span> showcasing your brand across <span class="font-semibold text-tech-dark">100+ social media posts</span>, reaching our engaged community of 50,000+ followers. Participants actively engage with your booth and messaging throughout the 10-day event. Our comprehensive <span class="font-semibold text-tech-dark">post-event reports demonstrate clear ROI</span> with metrics on reach, engagement, and recruitment results. We provide <span class="font-semibold text-tech-dark">professional photography, videography, and documentary coverage</span> featuring your brand for your own marketing use. We succeed when you succeed.</p>
+                    </div>
+                </div>
+                
+                <!-- Community Impact - Full Width -->
+                <div class="lg:col-span-2">
+                    <div class="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-tech-dark text-white shadow-lg lg:flex-row">
+                        <div class="flex flex-col p-8 lg:w-1/2">
+                            <h3 class="flex items-center gap-3 text-3xl font-bold text-white">
+                                <svg class="h-9 w-9 text-tech-cyan" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                    <line x1="12" x2="12" y1="22.08" y2="12"></line>
+                                </svg>
+                                <span>Community Impact</span>
+                            </h3>
+                            <p class="mt-4 text-base text-gray-300">Your sponsorship directly contributes to the growth of Bangladesh's tech ecosystem while delivering measurable business value. <span class="font-semibold text-white">This is Corporate Social Responsibility that makes business sense</span>. Your support directly enables skill development competitions, expert mentorship opportunities, and career guidance for talented students from all economic backgrounds. You're not just sponsoring an event—you're <span class="font-semibold text-white">investing in Bangladesh's digital transformation</span> while positioning your brand as a champion of education and innovation. <span class="font-semibold text-white">Build the talent pipeline you need</span> by connecting with students before your competitors do, while earning community goodwill that translates to brand preference and customer loyalty.</p>
+                            <a href="#packages" class="mt-6 w-fit rounded-md bg-tech-yellow px-6 py-3 text-sm font-bold text-tech-dark transition-transform hover:scale-105">View Sponsorship Tiers</a>
+                        </div>
+                        <div class="relative bg-grid-pattern h-64 bg-white/5 lg:h-auto lg:w-1/2">
+                            <div class="absolute inset-0 flex items-center justify-center p-6">
+                                <svg class="h-auto w-full max-w-xs text-white opacity-10" fill="none" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M100 0L122.45 44.1L170.22 55.9L135.11 89.1L144.9 136.4L100 112.5L55.1 136.4L64.89 89.1L29.78 55.9L77.55 44.1L100 0Z" opacity="0.5"></path>
+                                    <path d="M100 25L115.45 61.1L155.22 69.9L127.61 95.1L134.9 132.4L100 112.5L65.1 132.4L72.39 95.1L44.78 69.9L84.55 61.1L100 25Z" opacity="0.7"></path>
+                                    <circle cx="100" cy="100" fill="#00E8FF" r="20"></circle>
+                                    <path d="M20,100a80,80 0 1,0 160,0a80,80 0 1,0 -160,0" fill="none" stroke="currentColor" stroke-dasharray="10 10" stroke-width="2"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Lineup Section -->
+    <section id="events" class="relative bg-gradient-to-br from-gray-50 to-white py-16 sm:py-24 overflow-hidden">
+        <!-- Geometric border decorations -->
+        <svg class="absolute top-0 left-0 w-full h-20" viewBox="0 0 1200 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <polygon points="20,0 50,0 58,15 48,30 30,30 22,15" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="100,5 125,5 132,18 124,31 106,31 99,18" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="180,0 205,0 212,14 204,28 186,28 179,14" fill="#00E8FF" opacity="0.4"/>
+            <polygon points="280,3 302,3 308,16 301,29 283,29 277,16" fill="#0C72BA" opacity="0.5"/>
+            <polygon points="360,0 382,0 388,13 381,26 363,26 357,13" fill="#05AFF2" opacity="0.4"/>
+            <polygon points="450,5 470,5 475,17 469,29 451,29 446,17" fill="#00E8FF" opacity="0.5"/>
+            <polygon points="1180,0 1150,0 1142,15 1152,30 1170,30 1178,15" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="1100,5 1075,5 1068,18 1076,31 1094,31 1101,18" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="1020,0 995,0 988,14 996,28 1014,28 1021,14" fill="#00E8FF" opacity="0.4"/>
+            <polygon points="920,3 898,3 892,16 899,29 917,29 923,16" fill="#0C72BA" opacity="0.5"/>
+            <polygon points="840,0 818,0 812,13 819,26 837,26 843,13" fill="#05AFF2" opacity="0.4"/>
+            <polygon points="750,5 730,5 725,17 731,29 749,29 754,17" fill="#00E8FF" opacity="0.5"/>
+        </svg>
+        <svg class="absolute left-0 bottom-0 w-52 h-40" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="5,80 5,55 22,55 27,65 20,75 8,75" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="35,80 35,58 50,58 54,66 48,74 37,74" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="70,80 70,60 83,60 87,68 82,76 72,76" fill="#00E8FF" opacity="0.4"/>
+        </svg>
+        <svg class="absolute right-0 bottom-0 w-52 h-40" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="95,80 95,55 78,55 73,65 80,75 92,75" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="65,80 65,58 50,58 46,66 52,74 63,74" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="30,80 30,60 17,60 13,68 18,76 28,76" fill="#00E8FF" opacity="0.4"/>
+        </svg>
+        <!-- Decorative circles -->
+        <div class="absolute top-10 right-10 w-72 h-72 bg-tech-yellow/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 left-10 w-96 h-96 bg-tech-green/5 rounded-full blur-3xl"></div>
+        <!-- Vector decorative elements -->
+        <svg class="absolute top-40 left-5 w-64 h-64 opacity-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#0C72BA" d="M36.5,-63.5C47.3,-56.8,56.1,-46.5,62.8,-34.8C69.5,-23.1,74.1,-10,75.3,3.5C76.5,17,74.3,31,68.5,43.3C62.7,55.6,53.3,66.2,41.5,72.8C29.7,79.4,15.5,82,1.8,79.2C-11.9,76.4,-25.3,68.2,-37.8,59.5C-50.3,50.8,-61.9,41.6,-69.8,29.8C-77.7,18,-81.9,3.6,-81.2,-11C-80.5,-25.6,-74.9,-40.4,-65.8,-52.8C-56.7,-65.2,-44.1,-75.2,-30.8,-80.5C-17.5,-85.8,-3.5,-86.4,9.5,-84.8C22.5,-83.2,25.7,-70.2,36.5,-63.5Z" transform="translate(100 100)" />
+        </svg>
+        <svg class="absolute bottom-40 right-10 w-80 h-80 opacity-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#00D991" d="M44.2,-75.6C57.5,-68.2,68.5,-56.3,76.3,-42.5C84.1,-28.7,88.7,-13,89.5,2.9C90.3,18.8,87.3,34.9,79.8,48.8C72.3,62.7,60.3,74.4,46.3,81.3C32.3,88.2,16.6,90.3,1.3,88.2C-14,86.1,-29.6,79.8,-43.8,71.5C-58,63.2,-70.8,53,-79.3,39.8C-87.8,26.6,-92,10.4,-91.2,-5.7C-90.4,-21.8,-84.6,-37.8,-75.5,-51.3C-66.4,-64.8,-54,-75.8,-40.3,-82.9C-26.6,-90,-13.3,-93.2,0.7,-94.5C14.7,-95.8,30.9,-83,44.2,-75.6Z" transform="translate(100 100)" />
+        </svg>
+        
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 text-center">
+                <h1 class="font-display text-4xl font-extrabold tracking-tighter text-tech-dark sm:text-5xl md:text-6xl">Event Lineup</h1>
+                <p class="mx-auto mt-4 max-w-3xl text-lg text-gray-600">A diverse array of competitions designed to engage a wide audience, offering unique sponsorship opportunities at every turn.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <!-- 1. Competitive Programming -->
+                <div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-tech-blue to-tech-mid-blue p-6 text-white">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="material-symbols-outlined !text-5xl">code_blocks</span>
+                            <h3 class="font-display text-2xl font-bold">Competitive Programming</h3>
+                        </div>
+                        <p class="text-sm text-white/90">Algorithmic challenges testing problem-solving mastery</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Prize Pool</span>
+                            <span class="text-2xl font-bold text-tech-blue">৳50,000</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Teams</span>
+                            <span class="text-lg font-semibold text-tech-dark">50+</span>
+                        </div>
+                        <div class="pt-3 border-t">
+                            <p class="text-sm text-gray-600">🎯 Direct access to top algorithmic talent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. CTF (FREE) -->
+                <div class="flex flex-col overflow-hidden rounded-xl border-2 border-tech-green bg-white shadow-md hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-tech-green to-green-500 p-6 text-white">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="material-symbols-outlined !text-5xl">security</span>
+                            <div>
+                                <h3 class="font-display text-2xl font-bold">CTF Challenge</h3>
+                                <span class="inline-block mt-1 px-3 py-1 bg-white/20 rounded-full text-xs font-bold">FREE ENTRY</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-white/90">Capture The Flag cybersecurity competition</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Prize Pool</span>
+                            <span class="text-2xl font-bold text-tech-green">৳25,000</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Teams</span>
+                            <span class="text-lg font-semibold text-tech-dark">40+</span>
+                        </div>
+                        <div class="pt-3 border-t">
+                            <p class="text-sm text-gray-600">🎯 Connect with future cybersecurity experts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Robotics -->
+                <div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-purple-600 to-purple-700 p-6 text-white">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="material-symbols-outlined !text-5xl">precision_manufacturing</span>
+                            <h3 class="font-display text-2xl font-bold">Robotics Challenge</h3>
+                        </div>
+                        <p class="text-sm text-white/90">Hardware meets software innovation</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Prize Pool</span>
+                            <span class="text-2xl font-bold text-purple-600">৳20,000</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Teams</span>
+                            <span class="text-lg font-semibold text-tech-dark">30+</span>
+                        </div>
+                        <div class="pt-3 border-t">
+                            <p class="text-sm text-gray-600">🎯 Engage with future engineers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Valorant -->
+                <div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-red-600 to-red-700 p-6 text-white">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="material-symbols-outlined !text-5xl">sports_esports</span>
+                            <h3 class="font-display text-2xl font-bold">Valorant Tournament</h3>
+                        </div>
+                        <p class="text-sm text-white/90">5v5 tactical FPS championship</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Prize Pool</span>
+                            <span class="text-2xl font-bold text-red-600">৳40,000</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Players</span>
+                            <span class="text-lg font-semibold text-tech-dark">500+</span>
+                        </div>
+                        <div class="pt-3 border-t">
+                            <p class="text-sm text-gray-600">🎯 Massive live stream viewership</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. PUBG Mobile (FREE) -->
+                <div class="flex flex-col overflow-hidden rounded-xl border-2 border-tech-green bg-white shadow-md hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-orange-600 to-orange-700 p-6 text-white">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="material-symbols-outlined !text-5xl">stadia_controller</span>
+                            <div>
+                                <h3 class="font-display text-2xl font-bold">PUBG Mobile</h3>
+                                <span class="inline-block mt-1 px-3 py-1 bg-white/20 rounded-full text-xs font-bold">FREE ENTRY</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-white/90">Battle Royale championship</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Prize Pool</span>
+                            <span class="text-2xl font-bold text-orange-600">৳30,000</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Players</span>
+                            <span class="text-lg font-semibold text-tech-dark">500+</span>
+                        </div>
+                        <div class="pt-3 border-t">
+                            <p class="text-sm text-gray-600">🎯 Youth market with massive reach</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. FIFA -->
+                <div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-blue-600 to-blue-700 p-6 text-white">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="material-symbols-outlined !text-5xl">sports_soccer</span>
+                            <h3 class="font-display text-2xl font-bold">FIFA E-Sports</h3>
+                        </div>
+                        <p class="text-sm text-white/90">Virtual football championship</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Prize Pool</span>
+                            <span class="text-2xl font-bold text-blue-600">৳12,000</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Players</span>
+                            <span class="text-lg font-semibold text-tech-dark">64+</span>
+                        </div>
+                        <div class="pt-3 border-t">
+                            <p class="text-sm text-gray-600">🎯 Sports and gaming crossover appeal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. Cricket -->
+                <div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-green-600 to-green-700 p-6 text-white">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="material-symbols-outlined !text-5xl">sports_cricket</span>
+                            <h3 class="font-display text-2xl font-bold">Cricket Tournament</h3>
+                        </div>
+                        <p class="text-sm text-white/90">Inter-university cricket championship</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Prize Pool</span>
+                            <span class="text-2xl font-bold text-green-600">৳20,000</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Teams</span>
+                            <span class="text-lg font-semibold text-tech-dark">16+</span>
+                        </div>
+                        <div class="pt-3 border-t">
+                            <p class="text-sm text-gray-600">🎯 Broad appeal across demographics</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Football -->
+                <div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-emerald-600 to-emerald-700 p-6 text-white">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="material-symbols-outlined !text-5xl">sports_soccer</span>
+                            <h3 class="font-display text-2xl font-bold">Football Tournament</h3>
+                        </div>
+                        <p class="text-sm text-white/90">Traditional football championship</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Prize Pool</span>
+                            <span class="text-2xl font-bold text-emerald-600">৳20,000</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Teams</span>
+                            <span class="text-lg font-semibold text-tech-dark">20+</span>
+                        </div>
+                        <div class="pt-3 border-t">
+                            <p class="text-sm text-gray-600">🎯 Community and team spirit</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. Debate -->
+                <div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-indigo-600 to-indigo-700 p-6 text-white">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="material-symbols-outlined !text-5xl">forum</span>
+                            <h3 class="font-display text-2xl font-bold">Debate Competition</h3>
+                        </div>
+                        <p class="text-sm text-white/90">Battle of words and intellect</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Prize Pool</span>
+                            <span class="text-2xl font-bold text-indigo-600">৳10,000</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Teams</span>
+                            <span class="text-lg font-semibold text-tech-dark">24+</span>
+                        </div>
+                        <div class="pt-3 border-t">
+                            <p class="text-sm text-gray-600">🎯 Intellectual engagement</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. Indoor Games (Chess, Carrom, Ludo) -->
+                <div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-amber-600 to-amber-700 p-6 text-white">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="material-symbols-outlined !text-5xl">casino</span>
+                            <h3 class="font-display text-2xl font-bold">Indoor Games</h3>
+                        </div>
+                        <p class="text-sm text-white/90">Chess, Carrom & Ludo championships</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Prize Pool</span>
+                            <span class="text-2xl font-bold text-amber-600">৳9,000</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Players</span>
+                            <span class="text-lg font-semibold text-tech-dark">150+</span>
+                        </div>
+                        <div class="pt-3 border-t">
+                            <p class="text-sm text-gray-600">🎯 Strategic thinking showcase</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. Innovation Fair -->
+                <div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-tech-yellow to-yellow-500 p-6 text-white">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="material-symbols-outlined !text-5xl">lightbulb</span>
+                            <h3 class="font-display text-2xl font-bold">Innovation Fair</h3>
+                        </div>
+                        <p class="text-sm text-white/90">Project showcase and startup pitches</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Prize Pool</span>
+                            <span class="text-2xl font-bold text-tech-yellow">৳20,000</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Projects</span>
+                            <span class="text-lg font-semibold text-tech-dark">100+</span>
+                        </div>
+                        <div class="pt-3 border-t">
+                            <p class="text-sm text-gray-600">🎯 Innovation pipeline access</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPECIAL: Grand Concert -->
+                <div class="md:col-span-2 lg:col-span-3 flex flex-col overflow-hidden rounded-2xl border-4 border-tech-cyan bg-gradient-to-br from-tech-dark via-tech-blue to-tech-mid-blue shadow-2xl">
+                    <div class="relative h-56 md:h-64 overflow-hidden bg-gray-900">
+                        <img src="assets/images/Recent fest traction(achievement).jpg" alt="Zero One Grand Concert" class="w-full h-full object-contain opacity-90"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-tech-dark via-tech-dark/70 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="material-symbols-outlined !text-6xl text-tech-cyan">music_note</span>
+                                <div>
+                                    <h3 class="font-display text-4xl font-black text-white">Grand Concert</h3>
+                                    <p class="text-tech-cyan text-sm font-bold">THE GRAND FINALE</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 text-white">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="flex items-center gap-4">
+                                <div class="p-4 bg-white/10 rounded-lg">
+                                    <span class="material-symbols-outlined !text-4xl text-tech-cyan">groups</span>
+                                </div>
+                                <div>
+                                    <p class="text-3xl font-black">2,000+</p>
+                                    <p class="text-sm text-gray-300">Live Audience</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="p-4 bg-white/10 rounded-lg">
+                                    <span class="material-symbols-outlined !text-4xl text-tech-cyan">star</span>
+                                </div>
+                                <div>
+                                    <p class="text-3xl font-black">Popular Bands</p>
+                                    <p class="text-sm text-gray-300">Top Artists</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="p-4 bg-white/10 rounded-lg">
+                                    <span class="material-symbols-outlined !text-4xl text-tech-cyan">campaign</span>
+                                </div>
+                                <div>
+                                    <p class="text-3xl font-black">Maximum</p>
+                                    <p class="text-sm text-gray-300">Brand Visibility</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-white/10 rounded-lg">
+                            <p class="text-lg">🎯 <span class="font-bold">Sponsor Value:</span> Prime stage branding, 4-hour captive audience, social media livestream, artist meet-and-greet, backstage VIP access, concert title sponsorship opportunity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Total Prize Pool Banner -->
+            <div class="mt-12 rounded-lg bg-gradient-to-r from-tech-blue to-tech-mid-blue p-8 text-center text-white">
+                <h3 class="text-3xl font-black mb-2">Total Prize Pool: ৳2,56,000+</h3>
+                <p class="text-lg">11 Major Competitions | Grand Concert | Networking Opportunities</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Growth Chart Section -->
+    <section class="relative bg-gradient-to-br from-blue-50/30 via-white to-cyan-50/20 py-16 sm:py-24 overflow-hidden">
+        <!-- Decorative background -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-tech-cyan/5 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 w-1/3 h-full bg-gradient-to-r from-tech-blue/5 to-transparent"></div>
+        
+        <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-8 text-center md:mb-12">
+                <h1 class="font-body text-4xl font-bold uppercase tracking-wider text-tech-dark md:text-5xl">
+                    Zero One <span class="text-tech-mid-blue">Growth</span>
+                </h1>
+                <p class="mt-2 text-lg text-gray-600 md:text-xl">
+                    A Journey of Exponential Reach & Impact
+                </p>
+            </div>
+            
+            <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm md:p-10">
+                <div class="relative w-full">
+                    <!-- Growth Chart Visualization -->
+                    <div class="relative z-10 h-[450px] w-full">
+                        <svg class="h-full w-full overflow-visible" viewBox="0 0 1000 400">
+                            <!-- Grid lines -->
+                            <line stroke="#E9ECEF" stroke-width="1" x1="0" x2="1000" y1="0" y2="0"></line>
+                            <line stroke="#E9ECEF" stroke-width="1" x1="0" x2="1000" y1="100" y2="100"></line>
+                            <line stroke="#E9ECEF" stroke-width="1" x1="0" x2="1000" y1="200" y2="200"></line>
+                            <line stroke="#E9ECEF" stroke-width="1" x1="0" x2="1000" y1="300" y2="300"></line>
+                            <line stroke="#E9ECEF" stroke-width="1" x1="0" x2="1000" y1="400" y2="400"></line>
+                            
+                            <!-- Growth line -->
+                            <path d="M 100 350 C 200 320, 300 250, 400 200 C 500 150, 600 50, 900 50" 
+                                  fill="none" 
+                                  stroke="url(#line-gradient)" 
+                                  stroke-width="6"></path>
+                            
+                            <defs>
+                                <linearGradient id="line-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+                                    <stop offset="0%" stop-color="#05AFF2"></stop>
+                                    <stop offset="100%" stop-color="#00E8FF"></stop>
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Data points -->
+                            <g transform="translate(100, 350)">
+                                <circle cx="0" cy="0" fill="#0C72BA" r="8" stroke="#FFFFFF" stroke-width="3"></circle>
+                            </g>
+                            <g transform="translate(400, 200)">
+                                <circle cx="0" cy="0" fill="#0C72BA" r="8" stroke="#FFFFFF" stroke-width="3"></circle>
+                            </g>
+                            <g transform="translate(650, 100)">
+                                <circle cx="0" cy="0" fill="#0C72BA" r="8" stroke="#FFFFFF" stroke-width="3"></circle>
+                            </g>
+                            <g transform="translate(900, 50)">
+                                <circle cx="0" cy="0" fill="#6BBE45" r="10" stroke="#FFFFFF" stroke-width="4"></circle>
+                            </g>
+                        </svg>
+                        
+                        <!-- Data labels -->
+                        <div class="absolute bottom-[-60px] flex w-full justify-between px-[5%]">
+                            <div class="relative text-center">
+                                <div class="absolute -top-[120px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-white px-3 py-1.5 text-sm shadow-md">
+                                    <p class="font-bold text-tech-dark">300</p>
+                                    <p class="text-xs text-gray-500">Participants</p>
+                                </div>
+                                <div class="h-2.5 w-0.5 bg-gray-200"></div>
+                                <p class="mt-2 font-body text-lg font-semibold text-tech-dark">2019</p>
+                                <p class="text-sm text-gray-500">Zero One 3</p>
+                            </div>
+                            <div class="relative text-center" style="left: 20%">
+                                <div class="absolute -top-[270px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-white px-3 py-1.5 text-sm shadow-md">
+                                    <p class="font-bold text-tech-dark">500</p>
+                                    <p class="text-xs text-gray-500">Participants</p>
+                                </div>
+                                <div class="h-2.5 w-0.5 bg-gray-200"></div>
+                                <p class="mt-2 font-body text-lg font-semibold text-tech-dark">2021</p>
+                                <p class="text-sm text-gray-500">Zero One 4</p>
+                            </div>
+                            <div class="relative text-center" style="left: 32.5%">
+                                <div class="absolute -top-[370px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-white px-3 py-1.5 text-sm shadow-md">
+                                    <p class="font-bold text-tech-dark">800</p>
+                                    <p class="text-xs text-gray-500">Participants</p>
+                                </div>
+                                <div class="h-2.5 w-0.5 bg-gray-200"></div>
+                                <p class="mt-2 font-body text-lg font-semibold text-tech-dark">2022</p>
+                                <p class="text-sm text-gray-500">Zero One 5</p>
+                            </div>
+                            <div class="relative text-center" style="left: 45%">
+                                <div class="absolute -top-[420px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-tech-green px-4 py-2 text-sm shadow-lg">
+                                    <p class="font-bold text-white">3,000+</p>
+                                    <p class="text-xs text-green-100">Projected</p>
+                                </div>
+                                <div class="h-2.5 w-0.5 bg-gray-200"></div>
+                                <p class="mt-2 font-body text-lg font-bold text-tech-green">2025 COMEBACK!</p>
+                                <p class="text-sm font-bold text-tech-green">Zero One 6</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsorship Packages Section -->
+    <section id="packages" class="relative w-full overflow-hidden bg-white py-16 sm:py-24">
+        <!-- Geometric border decorations -->
+        <svg class="absolute top-0 left-0 w-56 h-40" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="0,20 25,20 32,35 23,50 8,50 1,35" fill="#0C72BA" opacity="0.7"/>
+            <polygon points="15,60 35,60 41,72 34,84 19,84 13,72" fill="#05AFF2" opacity="0.6"/>
+            <polygon points="50,10 70,10 76,22 69,34 54,34 48,22" fill="#00E8FF" opacity="0.5"/>
+        </svg>
+        <svg class="absolute top-0 right-0 w-56 h-40" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="120,20 95,20 88,35 97,50 112,50 119,35" fill="#0C72BA" opacity="0.7"/>
+            <polygon points="105,60 85,60 79,72 86,84 101,84 107,72" fill="#05AFF2" opacity="0.6"/>
+            <polygon points="70,10 50,10 44,22 51,34 66,34 72,22" fill="#00E8FF" opacity="0.5"/>
+        </svg>
+        <svg class="absolute left-0 top-1/3 w-48 h-56" viewBox="0 0 90 120" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="5,30 23,30 28,42 21,54 8,54 3,42" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="8,70 24,70 28,80 22,90 10,90 6,80" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="6,100 20,100 24,108 19,116 9,116 5,108" fill="#00E8FF" opacity="0.4"/>
+        </svg>
+        <svg class="absolute right-0 top-1/2 w-48 h-56" viewBox="0 0 90 120" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="85,30 67,30 62,42 69,54 82,54 87,42" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="82,70 66,70 62,80 68,90 80,90 84,80" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="84,100 70,100 66,108 71,116 81,116 85,108" fill="#00E8FF" opacity="0.4"/>
+        </svg>
+        <svg class="absolute bottom-0 left-1/4 w-96 h-28" viewBox="0 0 300 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <polygon points="40,70 40,42 60,42 66,52 58,62 44,62" fill="#0C72BA" opacity="0.6"/>
+            <polygon points="100,70 100,45 117,45 122,54 115,63 102,63" fill="#05AFF2" opacity="0.5"/>
+            <polygon points="160,70 160,48 175,48 179,56 173,64 162,64" fill="#00E8FF" opacity="0.5"/>
+            <polygon points="220,70 220,43 236,43 241,52 234,61 222,61" fill="#0C72BA" opacity="0.5"/>
+            <polygon points="270,70 270,46 284,46 288,54 282,62 272,62" fill="#05AFF2" opacity="0.4"/>
+        </svg>
+        <div class="absolute inset-0 z-0 opacity-10">
+            <img class="h-full w-full object-cover" alt="Abstract background with tech patterns" 
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBa2GRcmlY189sueoLniLUOWOrsceM-gXOrZ3wpB5kIPFWu9n6NAQ3Hc8avKqZyCH7blgUQS1sx18MWZJM-oVsLfQS_ivBOgqCr2OB83ndXnQgve-sxZl06nWoPgaeZWSHWZ5b45-bJuj0f50pjLjGImRS1HwEh58FQXAkE_gMNfEeEm9ncFYvuSxfDEri958g02MfG28suHoaPHeH7J2HyGAd_vKFbBB7WYkeWSGr_cOXmxF4woMsXSNJTXWwjI5WeMWDnYObP7-28"/>
+        </div>
+        <!-- Vector decorative elements -->
+        <svg class="absolute top-20 left-10 w-72 h-72 opacity-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#00E8FF" d="M47.5,-78.5C61.8,-71.3,73.7,-58.5,81.2,-43.5C88.7,-28.5,91.8,-11.3,90.5,5.7C89.2,22.7,83.5,39.5,74.3,53.8C65.1,68.1,52.4,79.9,37.8,85.9C23.2,91.9,6.7,92.1,-9.6,88.8C-25.9,85.5,-41.9,78.7,-55.6,68.5C-69.3,58.3,-80.7,44.7,-86.8,28.9C-92.9,13.1,-93.7,-4.9,-88.9,-21.3C-84.1,-37.7,-73.7,-52.5,-60.3,-60.3C-46.9,-68.1,-30.5,-68.9,-14.8,-73.8C0.9,-78.7,1.8,-87.7,47.5,-78.5Z" transform="translate(100 100)" />
+        </svg>
+        <svg class="absolute bottom-10 right-20 w-96 h-96 opacity-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#FFE81A" d="M43.3,-73.8C55.5,-66.3,64.5,-53.5,70.8,-39.5C77.1,-25.5,80.7,-10.3,80.5,4.9C80.3,20.1,76.3,35.3,68.5,48.3C60.7,61.3,49.1,72.1,35.8,78.5C22.5,84.9,7.5,86.9,-7.8,86.2C-23.1,85.5,-38.7,82.1,-52.3,74.8C-65.9,67.5,-77.5,56.3,-84.5,42.5C-91.5,28.7,-93.9,12.3,-92.1,-3.5C-90.3,-19.3,-84.3,-34.5,-75.5,-47.8C-66.7,-61.1,-55.1,-72.5,-41.9,-79.5C-28.7,-86.5,-14.3,-89.1,0.5,-90C15.3,-90.9,31.1,-81.3,43.3,-73.8Z" transform="translate(100 100)" />
+        </svg>
+        <!-- Data bar chart pattern -->
+        <svg class="absolute top-1/4 left-10 w-48 h-48 opacity-5" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="60" width="15" height="40" fill="#0C72BA"/>
+            <rect x="30" y="40" width="15" height="60" fill="#00E8FF"/>
+            <rect x="50" y="50" width="15" height="50" fill="#6BBE45"/>
+            <rect x="70" y="30" width="15" height="70" fill="#F9C136"/>
+            <line x1="5" y1="100" x2="95" y2="100" stroke="#0C72BA" stroke-width="1"/>
+            <line x1="5" y1="100" x2="5" y2="20" stroke="#0C72BA" stroke-width="1"/>
+        </svg>
+        <div class="absolute inset-0 z-[1] bg-gradient-to-b from-white via-white/95 to-white"></div>
+        
+        <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center">
+                <h1 class="font-body text-4xl font-bold uppercase tracking-wider text-tech-dark sm:text-5xl">Sponsorship Packages</h1>
+                <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600">Choose the perfect tier to showcase your brand at Bangladesh's Premier Technology Festival.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-2">
+                <!-- Platinum Package -->
+                <div class="relative rounded-lg border-2 border-tech-dark bg-tech-dark p-1 text-white shadow-2xl overflow-visible mt-6">
+                    <div class="absolute -top-5 left-1/2 -translate-x-1/2 transform z-20">
+                        <span class="inline-block rounded-full bg-gradient-to-r from-tech-cyan to-tech-mid-blue px-6 py-2 text-sm font-bold uppercase tracking-wider text-tech-dark shadow-lg">Most Popular</span>
+                    </div>
+                    <div class="relative z-10 overflow-hidden rounded-md bg-tech-dark p-6">
+                        <div class="absolute -right-16 -top-16 z-0 h-40 w-40 rounded-full bg-tech-blue/20 blur-2xl"></div>
+                        <div class="absolute -bottom-20 left-0 z-0 h-40 w-40 rounded-full bg-tech-mid-blue/10 blur-3xl"></div>
+                        <div class="relative z-10 flex flex-col">
+                            <div class="mb-6 flex items-center justify-between">
+                                <h3 class="text-3xl font-bold text-white">Platinum</h3>
+                                <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-white/10">
+                                    <span class="material-symbols-outlined text-3xl text-tech-cyan">workspace_premium</span>
+                                </div>
+                            </div>
+                            <p class="text-5xl font-black text-white">৳5,00,000</p>
+                            <div class="mt-3 flex h-8 items-center justify-center gap-2 rounded-md border border-tech-yellow/50 bg-tech-yellow/10 px-3 text-center text-xs font-semibold uppercase tracking-widest text-tech-yellow">
+                                <span class="material-symbols-outlined !text-base">verified_user</span> Full Category Exclusivity
+                            </div>
+                            
+                            <div class="mt-6 space-y-4">
+                                <div class="border-t border-white/10 pt-4">
+                                    <h4 class="font-bold text-sm uppercase tracking-wider text-tech-cyan mb-3">Brand Presence</h4>
+                                    <ul class="space-y-2 text-left text-sm text-gray-300">
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>Prime Stage Backdrop Logo (Largest)</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>12+ Campus Banners (All Locations)</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>T-Shirt Front Logo (500 shirts)</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>Participant Kits Co-Branding</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>Co-Branded Certificates</span></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="border-t border-white/10 pt-4">
+                                    <h4 class="font-bold text-sm uppercase tracking-wider text-tech-cyan mb-3">Digital Reach</h4>
+                                    <ul class="space-y-2 text-left text-sm text-gray-300">
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>10+ Dedicated Social Posts</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>Featured in All Event Videos</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>2-3 Min Documentary Segment</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>Homepage Prominent Listing</span></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="border-t border-white/10 pt-4">
+                                    <h4 class="font-bold text-sm uppercase tracking-wider text-tech-cyan mb-3">Engagement</h4>
+                                    <ul class="space-y-2 text-left text-sm text-gray-300">
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>10x10 ft Premium Stall (3 days)</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>20 Min Keynote Opportunity</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>Name 2 Competitions</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>20 VIP Passes + VIP Lounge</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>4 People VIP Dinner</span></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="border-t border-white/10 pt-4">
+                                    <h4 class="font-bold text-sm uppercase tracking-wider text-tech-cyan mb-3">Recruitment</h4>
+                                    <ul class="space-y-2 text-left text-sm text-gray-300">
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>Full CV Database (500+ profiles)</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>Premium Job Fair Booth</span></li>
+                                        <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-cyan">check_circle</span><span>Private Interview Room</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <a href="#contact" class="mt-6 block w-full rounded-md bg-gradient-to-r from-tech-cyan to-tech-mid-blue py-3 text-center text-base font-bold text-tech-dark shadow-lg transition-transform hover:scale-105">Select Platinum</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gold Package -->
+                <div class="rounded-lg border-2 border-tech-yellow/30 bg-white p-6 shadow-lg mt-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-3xl font-bold text-tech-dark">Gold</h3>
+                        <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-tech-yellow/10">
+                            <span class="material-symbols-outlined text-3xl text-tech-yellow">emoji_events</span>
+                        </div>
+                    </div>
+                    <p class="text-5xl font-black text-tech-dark">৳3,00,000</p>
+                    <div class="mt-3 flex h-8 items-center justify-center gap-2 rounded-md border border-tech-yellow/50 bg-tech-yellow/10 px-3 text-center text-xs font-semibold uppercase tracking-widest text-tech-yellow">
+                        Partial Category Protection
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="border-t border-gray-100 pt-4">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">Brand Presence</h4>
+                            <ul class="space-y-2 text-left text-sm text-gray-700">
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>Large Stage Backdrop Logo</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>5+ Campus Banners</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>T-Shirt Sleeve Logo (500)</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>Participant Kit Branding</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-gray-100 pt-4">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">Digital & Media</h4>
+                            <ul class="space-y-2 text-left text-sm text-gray-700">
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>6+ Social Media Posts</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>Main Event Videos</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>1 Min Documentary Feature</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-gray-100 pt-4">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">Engagement</h4>
+                            <ul class="space-y-2 text-left text-sm text-gray-700">
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>8x8 ft Stall (3 days)</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>15 Min Panel Speaking</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>Name 1 Competition</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>12 VIP Passes + Lounge</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-gray-100 pt-4">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">Recruitment</h4>
+                            <ul class="space-y-2 text-left text-sm text-gray-700">
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>Full CV Database (500+)</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-yellow">check_circle</span><span>Standard Job Fair Booth</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="mt-6 block w-full rounded-md bg-gradient-to-r from-tech-yellow to-tech-yellow/80 py-3 text-center text-base font-bold text-white shadow-md transition-transform hover:scale-105">Select Gold</a>
+                </div>
+                
+                <!-- Silver Package -->
+                <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-md">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-3xl font-bold text-tech-dark">Silver</h3>
+                        <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-gray-200">
+                            <span class="material-symbols-outlined text-3xl text-gray-600">shield</span>
+                        </div>
+                    </div>
+                    <p class="text-5xl font-black text-tech-dark">৳2,00,000</p>
+                    <p class="text-sm text-gray-500 mt-2 mb-6">2 Slots Available</p>
+                    
+                    <div class="space-y-4">
+                        <div class="border-t border-gray-100 pt-4">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">Visibility</h4>
+                            <ul class="space-y-2 text-left text-sm text-gray-700">
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-blue">check_circle</span><span>Stage Backdrop Logo</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-blue">check_circle</span><span>3+ Campus Banners</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-blue">check_circle</span><span>Certificate Logo</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-gray-100 pt-4">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">Digital</h4>
+                            <ul class="space-y-2 text-left text-sm text-gray-700">
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-blue">check_circle</span><span>4+ Social Media Posts</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-blue">check_circle</span><span>Select Event Videos</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-blue">check_circle</span><span>Documentary Mention</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-gray-100 pt-4">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">Access</h4>
+                            <ul class="space-y-2 text-left text-sm text-gray-700">
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-blue">check_circle</span><span>6x6 ft Stall (2 days)</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-blue">check_circle</span><span>8 VIP Passes</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-blue">check_circle</span><span>Limited CV Database</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-tech-blue">check_circle</span><span>Small Job Fair Booth</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="mt-6 block w-full rounded-md border-2 border-tech-blue bg-transparent py-3 text-center text-base font-bold text-tech-blue transition-colors hover:bg-tech-blue hover:text-white">Select Silver</a>
+                </div>
+                
+                <!-- Bronze Package -->
+                <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-md">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-3xl font-bold text-tech-dark">Bronze</h3>
+                        <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100">
+                            <span class="material-symbols-outlined text-3xl text-orange-600">military_tech</span>
+                        </div>
+                    </div>
+                    <p class="text-5xl font-black text-tech-dark">৳50,000</p>
+                    <p class="text-sm text-gray-500 mt-2 mb-6">Cash or In-Kind</p>
+                    
+                    <div class="space-y-4">
+                        <div class="border-t border-gray-100 pt-4">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">Recognition</h4>
+                            <ul class="space-y-2 text-left text-sm text-gray-700">
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-orange-600">check_circle</span><span>Website Logo Listing</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-orange-600">check_circle</span><span>Small Backdrop Logo</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-orange-600">check_circle</span><span>Opening Ceremony Mention</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-gray-100 pt-4">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">Digital</h4>
+                            <ul class="space-y-2 text-left text-sm text-gray-700">
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-orange-600">check_circle</span><span>2+ Social Media Posts</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-orange-600">check_circle</span><span>Documentary Credits</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-gray-100 pt-4">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">Access</h4>
+                            <ul class="space-y-2 text-left text-sm text-gray-700">
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-orange-600">check_circle</span><span>4 VIP Passes</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-orange-600">check_circle</span><span>General Seating</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-gray-100 pt-4">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">In-Kind Options</h4>
+                            <ul class="space-y-2 text-left text-sm text-gray-700">
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-orange-600">check_circle</span><span>Food & Beverage</span></li>
+                                <li class="flex items-start gap-2"><span class="material-symbols-outlined !text-sm mt-0.5 text-orange-600">check_circle</span><span>Transportation/Equipment</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="mt-6 block w-full rounded-md border-2 border-orange-600 bg-transparent py-3 text-center text-base font-bold text-orange-600 transition-colors hover:bg-orange-600 hover:text-white">Select Bronze</a>
+                </div>
+            </div>
+            
+
+        </div>
+    </section>
+
+    <!-- Contact & CTA Section -->
+    <section id="contact" class="relative bg-gradient-to-br from-tech-dark to-tech-blue py-16 sm:py-24 text-white overflow-hidden">
+        <!-- Geometric border decorations -->
+        <svg class="absolute bottom-0 left-0 w-full h-32" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <polygon points="0,120 0,70 35,70 45,90 25,110 10,110" fill="#00E8FF" opacity="0.3"/>
+            <polygon points="60,120 60,75 90,75 98,92 82,108 68,108" fill="#05AFF2" opacity="0.25"/>
+            <polygon points="120,120 120,68 150,68 158,87 140,105 125,105" fill="#0C72BA" opacity="0.2"/>
+            <polygon points="200,120 200,72 227,72 234,89 216,106 202,106" fill="#00E8FF" opacity="0.28"/>
+            <polygon points="270,120 270,76 295,76 302,91 286,107 273,107" fill="#05AFF2" opacity="0.23"/>
+            <polygon points="350,120 350,70 375,70 382,86 365,103 352,103" fill="#0C72BA" opacity="0.25"/>
+            <polygon points="1200,120 1200,70 1165,70 1155,90 1175,110 1190,110" fill="#00E8FF" opacity="0.3"/>
+            <polygon points="1140,120 1140,75 1110,75 1102,92 1118,108 1132,108" fill="#05AFF2" opacity="0.25"/>
+            <polygon points="1080,120 1080,68 1050,68 1042,87 1060,105 1075,105" fill="#0C72BA" opacity="0.2"/>
+            <polygon points="1000,120 1000,72 973,72 966,89 984,106 998,106" fill="#00E8FF" opacity="0.28"/>
+            <polygon points="930,120 930,76 905,76 898,91 914,107 927,107" fill="#05AFF2" opacity="0.23"/>
+            <polygon points="850,120 850,70 825,70 818,86 835,103 848,103" fill="#0C72BA" opacity="0.25"/>
+        </svg>
+        <svg class="absolute top-0 left-0 w-56 h-48" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="0,15 18,15 23,26 16,37 3,37" fill="#00E8FF" opacity="0.3"/>
+            <polygon points="5,50 21,50 25,59 19,68 8,68" fill="#05AFF2" opacity="0.25"/>
+            <polygon points="8,80 22,80 26,88 21,96 11,96" fill="#0C72BA" opacity="0.2"/>
+        </svg>
+        <svg class="absolute top-0 right-0 w-56 h-48" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="100,15 82,15 77,26 84,37 97,37" fill="#00E8FF" opacity="0.3"/>
+            <polygon points="95,50 79,50 75,59 81,68 92,68" fill="#05AFF2" opacity="0.25"/>
+            <polygon points="92,80 78,80 74,88 79,96 89,96" fill="#0C72BA" opacity="0.2"/>
+        </svg>
+        <svg class="absolute left-0 top-1/2 w-44 h-56" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="0,35 17,35 21,45 15,55 3,55" fill="#00E8FF" opacity="0.3"/>
+            <polygon points="5,72 20,72 24,80 18,88 8,88" fill="#05AFF2" opacity="0.25"/>
+        </svg>
+        <svg class="absolute right-0 top-1/2 w-44 h-56" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="80,35 63,35 59,45 65,55 77,55" fill="#00E8FF" opacity="0.3"/>
+            <polygon points="75,72 60,72 56,80 62,88 72,88" fill="#05AFF2" opacity="0.25"/>
+        </svg>
+        <!-- Vector decorative elements -->
+        <svg class="absolute top-0 left-0 w-80 h-80 opacity-10" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#00E8FF" d="M41.7,-70.3C54.1,-63.5,64.3,-52.3,70.8,-39.1C77.3,-25.9,80.1,-10.7,79.5,4.3C78.9,19.3,75,34.1,67.4,46.8C59.8,59.5,48.5,70.1,35.3,76.3C22.1,82.5,7,84.3,-7.8,83.8C-22.6,83.3,-37.1,80.5,-49.8,73.5C-62.5,66.5,-73.4,55.3,-80.3,41.9C-87.2,28.5,-90.1,12.9,-88.7,-2.3C-87.3,-17.5,-81.6,-32.3,-73.3,-45.3C-65,-58.3,-54.1,-69.5,-41.3,-75.9C-28.5,-82.3,-14.2,-83.9,0.4,-84.7C15,-85.5,30,-85.5,41.7,-70.3Z" transform="translate(100 100)" />
+        </svg>
+        <svg class="absolute bottom-0 right-0 w-96 h-96 opacity-10" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#FFE81A" d="M48.3,-78.8C61.8,-70.5,71.5,-55.5,77.8,-39.5C84.1,-23.5,87,-6.5,85.3,10.1C83.6,26.7,77.3,42.9,67.8,56.3C58.3,69.7,45.6,80.3,31.3,85.5C17,90.7,1.1,90.5,-14.7,87.8C-30.5,85.1,-46.2,79.9,-59.8,71.3C-73.4,62.7,-84.9,50.7,-91.3,36.3C-97.7,21.9,-99,5.1,-95.8,-10.9C-92.6,-26.9,-84.9,-42.1,-73.7,-55.3C-62.5,-68.5,-47.8,-79.7,-32.3,-87.5C-16.8,-95.3,-0.5,-99.7,15.5,-96.8C31.5,-93.9,34.8,-87.1,48.3,-78.8Z" transform="translate(100 100)" />
+        </svg>
+        <!-- Server/Database icon pattern -->
+        <svg class="absolute top-1/4 right-1/3 w-40 h-40 opacity-8" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="60" height="15" rx="2" fill="none" stroke="#00E8FF" stroke-width="2"/>
+            <rect x="20" y="40" width="60" height="15" rx="2" fill="none" stroke="#00E8FF" stroke-width="2"/>
+            <rect x="20" y="60" width="60" height="15" rx="2" fill="none" stroke="#00E8FF" stroke-width="2"/>
+            <circle cx="28" cy="27.5" r="2" fill="#6BBE45"/>
+            <circle cx="28" cy="47.5" r="2" fill="#6BBE45"/>
+            <circle cx="28" cy="67.5" r="2" fill="#6BBE45"/>
+            <line x1="35" y1="27.5" x2="70" y2="27.5" stroke="#00E8FF" stroke-width="1"/>
+            <line x1="35" y1="47.5" x2="70" y2="47.5" stroke="#00E8FF" stroke-width="1"/>
+            <line x1="35" y1="67.5" x2="70" y2="67.5" stroke="#00E8FF" stroke-width="1"/>
+        </svg>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-black sm:text-5xl mb-4">Let's Partner for Impact</h1>
+                <p class="text-xl text-gray-200 max-w-3xl mx-auto">Join us in shaping Bangladesh's tech future. Together, we'll create an unforgettable experience that benefits students, sponsors, and the entire tech ecosystem.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 max-w-4xl mx-auto">
+                <!-- General Secretary -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-8 text-center">
+                    <div class="flex justify-center mb-4">
+                        <div class="h-20 w-20 rounded-full bg-tech-cyan/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-5xl text-tech-cyan">person</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Kazi Nur Alam Titu</h3>
+                    <p class="text-gray-300 text-sm mb-4">General Secretary | UITS Computer Club</p>
+                    <div class="space-y-2">
+                        <a href="mailto:kazinuralamtitu5877@gmail.com" class="block text-tech-cyan hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-sm align-middle">email</span> kazinuralamtitu5877@gmail.com
+                        </a>
+                        <a href="tel:+8801968939309" class="block text-tech-cyan hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-sm align-middle">phone</span> +880 1968 939 309
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Vice President -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-8 text-center">
+                    <div class="flex justify-center mb-4">
+                        <div class="h-20 w-20 rounded-full bg-tech-green/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-5xl text-tech-green">person</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Sheikh Muhammad Asaj Ibtisam Nipun</h3>
+                    <p class="text-gray-300 text-sm mb-4">Vice President | UITS Computer Club</p>
+                    <div class="space-y-2">
+                        <a href="mailto:asaibtisamnipun@gmail.com" class="block text-tech-cyan hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-sm align-middle">email</span> asaibtisamnipun@gmail.com
+                        </a>
+                        <a href="tel:+8801971162928" class="block text-tech-cyan hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-sm align-middle">phone</span> +880 1971 162 928
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main CTA -->
+            <div class="text-center">
+                <a href="#packages" class="inline-block bg-tech-yellow text-tech-dark px-10 py-4 rounded-lg text-xl font-bold hover:bg-yellow-400 transition-all transform hover:scale-105 shadow-2xl">
+                    Become a Sponsor Today
+                </a>
+                <p class="mt-4 text-gray-300">Schedule a meeting to discuss customization options</p>
+            </div>
+            
+            <!-- Stats Footer -->
+            <div class="mt-16 pt-8 border-t border-white/20">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <div class="text-4xl font-black text-tech-cyan">10</div>
+                        <div class="text-sm text-gray-300">Days of Action</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-black text-tech-yellow">11</div>
+                        <div class="text-sm text-gray-300">Major Competitions</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-black text-tech-green">3000+</div>
+                        <div class="text-sm text-gray-300">Participants</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-black text-white">৳2.56L</div>
+                        <div class="text-sm text-gray-300">Total Prize Pool</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-tech-dark text-gray-400 py-8">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center gap-4 mb-4 md:mb-0">
+                    <div class="h-20 w-20">
+                        <img src="assets/images/logo.png" alt="UITSCC Logo" class="h-full w-full object-contain"/>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-bold">UITS Computer Club</h3>
+                        <p class="text-sm">University of Information Technology & Sciences</p>
+                    </div>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-sm">© 2025 Zero One 6. All rights reserved.</p>
+                    <p class="text-sm">Think Binary. Build Bangladesh.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
